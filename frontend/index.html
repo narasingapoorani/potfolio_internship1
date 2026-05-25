@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Narasinga Poorani A — Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f8f6f2;
+  --dark:#111;
+  --accent:#d46a2e;
+  --gray:#666;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+}
+
+/* NAV */
+nav{
+  display:flex;
+  justify-content:space-between;
+  padding:20px 60px;
+  position:fixed;
+  width:100%;
+  background:#fff;
+  box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+nav h2{
+  font-family:'Playfair Display';
+}
+
+nav a{
+  text-decoration:none;
+  color:var(--dark);
+  margin-left:20px;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 60px;
+}
+
+.hero h1{
+  font-family:'Playfair Display';
+  font-size:60px;
+}
+
+.hero span{
+  color:var(--accent);
+}
+
+.hero p{
+  margin-top:15px;
+  color:var(--gray);
+}
+
+.btn{
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  background:var(--accent);
+  color:#fff;
+  cursor:pointer;
+}
+
+/* SECTION */
+section{
+  padding:80px 60px;
+}
+
+/* CARDS */
+.card{
+  background:#fff;
+  padding:20px;
+  border-radius:10px;
+  margin-top:20px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* CONTACT */
+input,textarea{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <h2>Narasinga Poorani A</h2>
+  <div>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <h1>Hi, I'm <span>Poorani</span></h1>
+    <p>Full Stack Developer | FastAPI | React Enthusiast</p>
+    <button class="btn">View Work</button>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Me</h2>
+  <div class="card">
+    <p>
+      I'm Narasinga Poorani A, a passionate developer who builds
+      modern web applications using FastAPI, JavaScript and databases.
+    </p>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Projects</h2>
+
+  <div class="card">
+    <h3>Portfolio Website</h3>
+    <p>Full-stack portfolio with FastAPI backend</p>
+  </div>
+
+  <div class="card">
+    <h3>Task Manager</h3>
+    <p>CRUD app with API integration</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact Me</h2>
+
+  <form id="form">
+    <input type="text" id="name" placeholder="Name" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="text" id="subject" placeholder="Subject">
+    <textarea id="message" placeholder="Message"></textarea>
+
+    <button class="btn">Send</button>
+  </form>
+</section>
+
+<script>
+document.getElementById("form").addEventListener("submit", async (e)=>{
+  e.preventDefault();
+
+  const data = {
+    name: name.value,
+    email: email.value,
+    subject: subject.value,
+    message: message.value
+  };
+
+  const res = await fetch("http://127.0.0.1:8000/contact", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify(data)
+  });
+
+  if(res.ok){
+    alert("Stored in DB ✅");
+  } else {
+    alert("Error ❌");
+  }
+});
+</script>
+
+</body>
+</html>
